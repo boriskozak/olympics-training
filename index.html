@@ -246,22 +246,22 @@
         <p class="section-sub">Track every day on the mountain.</p>
         <form id="log-form" class="log-form">
             <div class="form-row">
-                <input type="date" id="log-date" required>
-                <select id="log-rider" required>
+                <input type="date" id="log-date" aria-label="Session date" required>
+                <select id="log-rider" aria-label="Rider" required>
                     <option value="">Rider</option>
                     <option value="cleo">Cleo</option>
                     <option value="lila">Lila</option>
                 </select>
             </div>
-            <textarea id="log-notes" placeholder="What did you work on today?" required></textarea>
+            <textarea id="log-notes" placeholder="What did you work on today?" aria-label="Session notes" required></textarea>
             <div class="form-row">
                 <div class="rating-select">
                     <span>Feeling:</span>
-                    <button type="button" class="rate-btn" data-val="1">😤</button>
-                    <button type="button" class="rate-btn" data-val="2">😐</button>
-                    <button type="button" class="rate-btn" data-val="3">🙂</button>
-                    <button type="button" class="rate-btn" data-val="4">😄</button>
-                    <button type="button" class="rate-btn" data-val="5">🔥</button>
+                    <button type="button" class="rate-btn" data-val="1" aria-label="Feeling 1 out of 5: rough day" aria-pressed="false">😤</button>
+                    <button type="button" class="rate-btn" data-val="2" aria-label="Feeling 2 out of 5: okay" aria-pressed="false">😐</button>
+                    <button type="button" class="rate-btn" data-val="3" aria-label="Feeling 3 out of 5: good" aria-pressed="true">🙂</button>
+                    <button type="button" class="rate-btn" data-val="4" aria-label="Feeling 4 out of 5: great" aria-pressed="false">😄</button>
+                    <button type="button" class="rate-btn" data-val="5" aria-label="Feeling 5 out of 5: on fire" aria-pressed="false">🔥</button>
                 </div>
                 <button type="submit" class="btn-primary">Log Session</button>
             </div>

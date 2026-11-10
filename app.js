@@ -345,8 +345,12 @@ let activeLogRider = 'cleo';
 
 document.querySelectorAll('.rate-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-        document.querySelectorAll('.rate-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.rate-btn').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-pressed', 'false');
+        });
         btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
         selectedRating = parseInt(btn.dataset.val);
     });
 });
