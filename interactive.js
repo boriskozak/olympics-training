@@ -315,10 +315,13 @@ function showSkillModal(skillKey) {
 
     const overlay = document.createElement('div');
     overlay.className = 'skill-modal-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-labelledby', 'skill-modal-title');
     overlay.innerHTML = `
         <div class="skill-modal">
-            <button class="modal-close">&times;</button>
-            <h3 class="modal-title">${detail.name}</h3>
+            <button class="modal-close" aria-label="Close">&times;</button>
+            <h3 class="modal-title" id="skill-modal-title">${detail.name}</h3>
             
             ${videoHTML}
 
@@ -353,15 +356,19 @@ function showSkillModal(skillKey) {
     `;
     document.body.appendChild(overlay);
     requestAnimationFrame(() => overlay.classList.add('show'));
-    overlay.querySelector('.modal-close').addEventListener('click', () => {
+    const closeModal = () => {
+        document.removeEventListener('keydown', onModalKeyDown);
         overlay.classList.remove('show');
         setTimeout(() => overlay.remove(), 300);
-    });
+    };
+    const onModalKeyDown = (e) => {
+        if (e.key === 'Escape') closeModal();
+    };
+    document.addEventListener('keydown', onModalKeyDown);
+    overlay.querySelector('.modal-close').addEventListener('click', closeModal);
+    overlay.querySelector('.modal-close').focus();
     overlay.addEventListener('click', e => {
-        if (e.target === overlay) {
-            overlay.classList.remove('show');
-            setTimeout(() => overlay.remove(), 300);
-        }
+        if (e.target === overlay) closeModal();
     });
 }
 
