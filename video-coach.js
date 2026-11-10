@@ -370,7 +370,7 @@ async function handleVideoFile(file) {
         `<option value="${key}">Phase ${val.phase}: ${val.name}</option>`
     ).join('')}
             </select>
-            <button class="analyze-btn" id="analyze-btn">
+            <button class="analyze-btn" id="analyze-btn" disabled>
                 <span class="analyze-icon">🤖</span> Analyze My Trick
             </button>
         </div>
