@@ -111,8 +111,8 @@
         // Wind penalty
         if (windSpeed < 10) shredScore += 10;
         else if (windSpeed < 20) shredScore += 5;
-        else if (windSpeed > 30) shredScore -= 15;
         else if (windSpeed > 40) shredScore -= 25;
+        else if (windSpeed > 30) shredScore -= 15;
         // Temp sweet spot (15-30°F)
         if (temp >= 15 && temp <= 30) shredScore += 10;
         else if (temp < 5 || temp > 40) shredScore -= 10;
