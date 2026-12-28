@@ -310,7 +310,7 @@ function showSkillModal(skillKey) {
                     allowfullscreen></iframe>
             </div>`;
     } else if (detail.videoSearch) {
-        videoHTML = `<a href="https://www.youtube.com/results?search_query=${detail.videoSearch}" target="_blank" class="modal-video-btn">▶️ Search Tutorial Videos</a>`;
+        videoHTML = `<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(detail.videoSearch)}" target="_blank" rel="noopener noreferrer" class="modal-video-btn">▶️ Search Tutorial Videos</a>`;
     }
 
     const overlay = document.createElement('div');

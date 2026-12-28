@@ -377,7 +377,7 @@ async function handleVideoFile(file) {
         <div class="coach-api-hint">
             <button id="api-key-toggle" class="api-toggle-btn">🔑 AI Settings</button>
             <div id="api-key-section" class="api-key-section">
-                <p>Add a <a href="https://aistudio.google.com/apikey" target="_blank">free Gemini API key</a> for real AI analysis:</p>
+                <p>Add a <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">free Gemini API key</a> for real AI analysis:</p>
                 <input type="password" id="gemini-key-input" placeholder="Paste Gemini API key..." value="${getApiKey()}">
                 <p class="api-note">Without a key, you'll get smart tip-based feedback.</p>
             </div>
