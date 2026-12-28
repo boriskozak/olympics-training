@@ -2541,3 +2541,9 @@ footer {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ===== KEYBOARD FOCUS ===== */
+:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 2px;
+}
