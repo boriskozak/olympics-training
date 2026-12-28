@@ -381,8 +381,8 @@ document.getElementById('log-form').addEventListener('submit', e => {
     e.preventDefault();
     const date = document.getElementById('log-date').value;
     const rider = document.getElementById('log-rider').value;
-    const notes = document.getElementById('log-notes').value;
-    if (!date || !rider || !notes) return;
+    const notes = document.getElementById('log-notes').value.trim();
+    if (!date || !state[rider] || !notes) return;
     state[rider].sessions.push({ date, notes, rating: selectedRating, ts: Date.now() });
     state[rider].sessions.sort((a, b) => new Date(b.date) - new Date(a.date));
     saveState();
