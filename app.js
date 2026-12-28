@@ -102,10 +102,19 @@ function defaultState() {
         lila: { disciplines: [], skills: {}, sessions: [] }
     };
 }
+function normalizeRider(r) {
+    const base = { disciplines: [], skills: {}, sessions: [] };
+    if (!r || typeof r !== 'object') return base;
+    return {
+        disciplines: Array.isArray(r.disciplines) ? r.disciplines : [],
+        skills: (r.skills && typeof r.skills === 'object' && !Array.isArray(r.skills)) ? r.skills : {},
+        sessions: Array.isArray(r.sessions) ? r.sessions : []
+    };
+}
 function loadState() {
     try {
         const s = JSON.parse(localStorage.getItem('peaks-podium'));
-        if (s && s.cleo && s.lila) return s;
+        if (s && s.cleo && s.lila) return { cleo: normalizeRider(s.cleo), lila: normalizeRider(s.lila) };
     } catch (e) { }
     return defaultState();
 }
