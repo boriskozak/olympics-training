@@ -58,7 +58,7 @@
             `&timezone=America%2FNew_York&forecast_days=7`;
 
         try {
-            const resp = await fetch(url);
+            const resp = await fetch(url, { signal: AbortSignal.timeout(8000) });
             if (!resp.ok) throw new Error(`API ${resp.status}`);
             const data = await resp.json();
             // API returns an array when multiple coords are given
