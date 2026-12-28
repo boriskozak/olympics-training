@@ -436,14 +436,15 @@ document.getElementById('btn-import').addEventListener('change', e => {
     reader.onload = () => {
         try {
             const imported = JSON.parse(reader.result);
-            if (imported.cleo && imported.lila) {
-                state = imported;
+            if (imported && typeof imported === 'object' && imported.cleo && imported.lila) {
+                state = { cleo: normalizeRider(imported.cleo), lila: normalizeRider(imported.lila) };
                 saveState();
                 location.reload();
             } else { alert('Invalid backup file.'); }
         } catch { alert('Could not parse file.'); }
     };
     reader.readAsText(file);
+    e.target.value = '';
 });
 
 // ===== NAV SCROLL EFFECT =====
