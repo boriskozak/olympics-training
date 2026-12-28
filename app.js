@@ -424,7 +424,10 @@ document.getElementById('btn-export').addEventListener('click', () => {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     a.download = 'peaks-podium-backup.json';
+    document.body.appendChild(a);
     a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 0);
 });
 document.getElementById('btn-import').addEventListener('change', e => {
     const file = e.target.files[0];
